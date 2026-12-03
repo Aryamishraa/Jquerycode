@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccc;
+            text-align: center;
+        }
+
+        h1 { color: #1d4ed8; }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #eff6ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Employee Management</h1>
+    <p>Click below to load employee details.</p>
+
+    <button id="load">Load Employees</button>
+
+    <p id="status"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>City</th>
+            </tr>
+        </thead>
+
+        <tbody id="employeeData"></tbody>
+    </table>
+
+</div>
+
+<script>
+    $(document).ready(function() {
+
+        $("#load").click(function() {
+
+            $("#status").text("Loading...");
+
+            $.ajax({
+                url: "https://jsonplaceholder.typicode.com/users",
+                method: "GET",
+
+                success: function(data) {
+
+                    $("#employeeData").empty();
+
+                    data.forEach(function(employee) {
+
+                        let row = $("<tr>");
+
+                        row.append($("<td>").text(employee.id));
+                        row.append($("<td>").text(employee.name));
+                        row.append($("<td>").text(employee.email));
+                        row.append($("<td>").text(employee.address.city));
+
+                        $("#employeeData").append(row);
+                    });
+
+                    $("#status").text("Employee details loaded successfully!");
+                },
+
+                error: function() {
+                    $("#status").text("Unable to load employee details.");
+                }
+            });
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management Dashboard</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: #f4f3ff;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #5b21b6;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #7c3aed;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        #studentForm button {
+            width: 100%;
+            background: #7c3aed;
+            color: white;
+            margin-top: 10px;
+        }
+
+        #studentForm button:hover {
+            background: #5b21b6;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            min-height: 20px;
+            margin: 15px 0;
+        }
+
+        #toggle {
+            width: 100%;
+            background: #ede9fe;
+            color: #6d28d9;
+            margin: 10px 0 25px;
+            font-weight: bold;
+        }
+
+        #toggle:hover {
+            background: #ddd6fe;
+        }
+
+        h3 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        #studentList {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 16px;
+            background: #f5f3ff;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 4px solid #7c3aed;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .delete {
+            background: #fee2e2;
+            color: #dc2626;
+            flex-shrink: 0;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Student Management Dashboard</h2>
+
+        <p class="subtitle">
+            Add, manage and view student records
+        </p>
+
+        <form id="studentForm">
+
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter student name">
+            </div>
+
+            <div class="form-group">
+                <label>Student Email</label>
+                <input type="text" id="email"
+                    placeholder="Enter student email">
+            </div>
+
+            <button type="submit">+ Add Student</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <button id="toggle">Show / Hide Students</button>
+
+        <h3>Student Records</h3>
+
+        <ul id="studentList"></ul>
+
+    </div>
+
+    <script>
+        $(function() {
+
+            // Form validation and student addition
+            $("#studentForm").submit(function(e) {
+                e.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (name === "" || !pattern.test(email)) {
+                    $("#message").css("color", "red")
+                        .text("Enter valid student details");
+                    return;
+                }
+
+                // Create elements safely using text()
+                let item = $("<li>");
+                $("<span>").text(name + " - " + email).appendTo(item);
+
+                $("<button>")
+                    .text("Delete")
+                    .addClass("delete")
+                    .appendTo(item);
+
+                $("#studentList").append(item);
+
+                $("#message").css("color", "green")
+                    .text("Student added successfully!");
+
+                $("#studentForm")[0].reset();
+            });
+
+            // Event delegation handles dynamically added Delete buttons
+            $("#studentList").on("click", ".delete", function() {
+                $(this).closest("li").fadeOut(500, function() {
+                    $(this).remove();
+                });
+            });
+
+            // Hide and show student records
+            $("#toggle").click(function() {
+                $("#studentList").slideToggle(500);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+```

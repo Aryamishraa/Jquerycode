@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eff6ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccc;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            background: #f1f5f9;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .parent {
+            background: #bfdbfe;
+            border: 2px solid blue;
+        }
+
+        .sibling {
+            background: #bbf7d0;
+        }
+
+        .selected {
+            background: #fef08a;
+            border: 2px solid orange;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>DOM Traversing</h1>
+    <p>Click any fruit to highlight its parent and siblings.</p>
+
+    <ul id="myList">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Mango</li>
+        <li>Orange</li>
+        <li>Grapes</li>
+    </ul>
+
+</div>
+
+<script>
+    $(document).ready(function() {
+
+        $("li").click(function() {
+
+            $("li").removeClass("selected sibling");
+            $("ul").removeClass("parent");
+
+            $(this).addClass("selected");
+
+            $(this).parent().addClass("parent");
+
+            $(this).siblings().addClass("sibling");
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

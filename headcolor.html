@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Heading Color</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccc;
+            width: 350px;
+        }
+
+        h1 { color: #2563eb; }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="heading">Hello Students!</h1>
+    <p>Click the button to change heading color.</p>
+    <button onclick="changeColor()">Change Color</button>
+</div>
+
+<script>
+    function changeColor() {
+        let heading = document.getElementById("heading");
+
+        if (heading.style.color === "red") {
+            heading.style.color = "#2563eb";
+        } else {
+            heading.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>

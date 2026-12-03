@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Store</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f8fafc;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            background: #1e40af;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+
+        #products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .product img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .product h3 {
+            font-size: 16px;
+            height: 55px;
+            overflow: hidden;
+        }
+
+        .price {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>My Online Store</h1>
+    <p>Explore our latest products</p>
+</div>
+
+<center>
+    <button id="loadProducts">Load Products</button>
+</center>
+
+<p id="status"></p>
+
+<div id="products"></div>
+
+<script>
+    $(document).ready(function() {
+
+        $("#loadProducts").click(function() {
+
+            $("#products").empty();
+            $("#status").text("Loading products...");
+
+            $.ajax({
+
+                url: "https://fakestoreapi.com/products",
+                method: "GET",
+
+                success: function(data) {
+
+                    $("#status").text("Products loaded successfully!");
+
+                    data.forEach(function(product) {
+
+                        let card = $("<div>").addClass("product");
+
+                        let img = $("<img>")
+                            .attr("src", product.image)
+                            .attr("alt", product.title);
+
+                        let title = $("<h3>")
+                            .text(product.title);
+
+                        let price = $("<p>")
+                            .addClass("price")
+                            .text("$" + product.price);
+
+                        card.append(img, title, price);
+
+                        $("#products").append(card);
+
+                    });
+
+                },
+
+                error: function() {
+                    $("#status").text("Error loading products!");
+                }
+
+            });
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

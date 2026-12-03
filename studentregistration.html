@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f3ff;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7c3aed;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #6d28d9;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student Registration</h1>
+
+    <form id="registrationForm">
+
+        <input type="text" id="name"
+        placeholder="Enter Full Name">
+
+        <input type="email" id="email"
+        placeholder="Enter Email Address">
+
+        <input type="text" id="phone"
+        placeholder="Enter 10 Digit Phone Number">
+
+        <input type="password" id="password"
+        placeholder="Enter Password">
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    document.getElementById("registrationForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let password = document.getElementById("password").value;
+
+        let message = document.getElementById("message");
+
+        if (name === "") {
+            message.style.color = "red";
+            message.textContent = "Please enter your name!";
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            message.style.color = "red";
+            message.textContent = "Enter a valid email!";
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+            message.style.color = "red";
+            message.textContent = "Enter a valid 10 digit phone number!";
+            return;
+        }
+
+        if (password.length < 6) {
+            message.style.color = "red";
+            message.textContent = "Password must be at least 6 characters!";
+            return;
+        }
+
+        message.style.color = "green";
+        message.textContent = "Registration Successful!";
+
+        this.reset();
+
+    });
+</script>
+
+</body>
+</html>
